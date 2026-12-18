@@ -1,3 +1,0 @@
-newtype 
-
-Z{} = clone int

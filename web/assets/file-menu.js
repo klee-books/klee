@@ -1,6 +1,6 @@
 import "./menu.js";
 
-class PipefishFileMenu extends HTMLElement {
+class KleeFileMenu extends HTMLElement {
     constructor() {
         super();
 
@@ -53,4 +53,4 @@ class PipefishFileMenu extends HTMLElement {
     }
 }
 
-customElements.define("klee-file-menu", PipefishFileMenu);
+customElements.define("klee-file-menu", KleeFileMenu);

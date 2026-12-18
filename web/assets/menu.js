@@ -1,4 +1,4 @@
-class PipefishMenu extends HTMLElement {
+class KleeMenu extends HTMLElement {
     constructor() {
         super();
 
@@ -186,4 +186,4 @@ class PipefishMenu extends HTMLElement {
     }
 }
 
-customElements.define("klee-menu", PipefishMenu);
+customElements.define("klee-menu", KleeMenu);

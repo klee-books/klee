@@ -113,7 +113,7 @@ export class PfBook extends HTMLElement {
 
     applyTheme() {
         const theme =
-            localStorage.getItem("pipefish-theme") ||
+            localStorage.getItem("klee-theme") ||
             (window.matchMedia("(prefers-color-scheme: dark)").matches
                 ? "dark"
                 : "light");
@@ -292,7 +292,7 @@ export class PfBook extends HTMLElement {
             const theme = dark ? "light" : "dark";
 
             document.documentElement.setAttribute("data-theme", theme);
-            localStorage.setItem("pipefish-theme", theme);
+            localStorage.setItem("klee-theme", theme);
 
             setThemeToggleIcon(themeToggle, !dark);
 

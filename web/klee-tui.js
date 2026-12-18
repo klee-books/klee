@@ -1,7 +1,7 @@
 import "./klee-service.js";
 import { setFlags } from "./assets/flags.js";
 
-class PipefishTui extends HTMLElement {
+class KleeTui extends HTMLElement {
     constructor() {
         super();
 
@@ -586,5 +586,5 @@ function getFilenameWithoutExtension(pathString) {
 
 customElements.define(
     "klee-tui",
-    PipefishTui
+    KleeTui
 );

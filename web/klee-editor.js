@@ -3,7 +3,7 @@ import { FileManager } from "./assets/file-manager.js";
 import "./assets/file-menu.js";
 import { setFlags } from "./assets/flags.js";
 
-class PipefishEditor extends HTMLElement {
+class KleeEditor extends HTMLElement {
     constructor() {
         super();
 
@@ -139,8 +139,6 @@ class PipefishEditor extends HTMLElement {
                     await this.reader.selectFile(currentPath);
                 }
             },
-
-            zipDirectory: path => window.pipefishZipDirectory(path)
         });
 
         projectMenu.addEventListener("menu-select", event => {
@@ -288,4 +286,4 @@ class PipefishEditor extends HTMLElement {
     }
 }
 
-customElements.define("klee-editor", PipefishEditor);
+customElements.define("klee-editor", KleeEditor);

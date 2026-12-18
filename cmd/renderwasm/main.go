@@ -4,8 +4,7 @@ package main
 
 import (
 	"syscall/js"
-
-	"github.com/pf-lang/pipefish/source/renderer"
+	"github.com/klee-books/klee/source/renderer"
 )
 
 func main() {

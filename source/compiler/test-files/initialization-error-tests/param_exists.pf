@@ -1,5 +1,0 @@
-newtype 
-
-Foo{i int} = clone list
-
-Foo{i int} = clone list

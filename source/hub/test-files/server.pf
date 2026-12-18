@@ -1,5 +1,0 @@
-def 
-
-double(x int) :
-    x + x
-

@@ -1,3 +1,0 @@
-newtype 
-
-Foo = clone 86 using +

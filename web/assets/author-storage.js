@@ -1,4 +1,4 @@
-const DATABASE_NAME = "pipefish-author";
+const DATABASE_NAME = "Klee-author";
 const DATABASE_VERSION = 1;
 const STORE_NAME = "state";
 

@@ -1,7 +1,5 @@
 const LANGUAGE_SERVER = new Map([
-    ["pf", new URL(
-        "https://pf-lang.github.io/pipefish/klee/"
-    )]
+    ["pf", new URL("https://pf-lang.github.io/pipefish/klee/")],
 ]);
 
 const loadedServers = new Map();
@@ -48,4 +46,20 @@ export async function initializeLanguageService(
     }
 
     return server.initialize(filepath, vfs);
+}
+
+export function hasLanguageServer(extension) {
+    return LANGUAGE_SERVER.has(extension.slice(1));
+}
+
+export async function getLanguageHighlighter(extension) {
+    const language = extension.slice(1);
+
+    const service = await initializeLanguageService(
+        language,
+        "",
+        null
+    );
+
+    return service.highlight;
 }

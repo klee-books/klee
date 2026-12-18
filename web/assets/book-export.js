@@ -1,11 +1,11 @@
 const BOOK_CSS =
-    "https://pf-lang.github.io/pipefish/assets/klee-book.css";
+    "https://klee-books.github.io/klee/assets/klee-book.css";
 
 const FONTS_CSS =
-    "https://pf-lang.github.io/pipefish/assets/fonts.css";
+    "https://klee-books.github.io/klee/assets/fonts.css";
 
 const BOOK_COMPONENT =
-    "https://pf-lang.github.io/pipefish/klee-book.js";
+    "https://klee-books.github.io/klee/klee-book.js";
 
 function normalizePath(path) {
     return path

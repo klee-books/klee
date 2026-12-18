@@ -1,4 +1,0 @@
-def
-
-qux(i int) :
-    -- foo |2 * i| bar

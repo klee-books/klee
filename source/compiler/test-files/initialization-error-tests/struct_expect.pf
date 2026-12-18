@@ -1,3 +1,0 @@
-newtype 
-
-Point = struct (x, y) 86

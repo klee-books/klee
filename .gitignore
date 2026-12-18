@@ -1,14 +1,8 @@
-.vscode
-charm
-pipefish
-pipefish.exe
-.DS_
-rsc/hub/*
-user/*
-rsc/.DS_Store
-buglist.txt
-temp.pf
-hub/test-files/default
-website-build/*
-web/assets/pipefish.wasm
-klee/pipefish.wasm
+# IDE
+.vscode/
+
+# macOS
+.DS_Store
+
+# Generated renderer
+web/assets/renderer.wasm

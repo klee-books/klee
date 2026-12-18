@@ -1,4 +1,0 @@
-newtype 
-
-Z{i int: b bool} = clone list
-

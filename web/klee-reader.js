@@ -7,7 +7,7 @@ import {
     displayFile
 } from "./assets/file-viewer.js";
 
-class PipefishReader extends HTMLElement {
+class KleeReader extends HTMLElement {
     constructor() {
         super();
 
@@ -402,9 +402,8 @@ class PipefishReader extends HTMLElement {
                 opened.push(existing);
                 continue;
             }
-            const result = window.pipefishReadFile(path);
-            if (!result.ok) throw new Error(result.error);
-            opened.push({ path, data: result.data });
+            const data = this.vfs.readFile(path);
+            opened.push({ path, data });
         }
         const openedPaths = new Set(paths);
 
@@ -424,7 +423,6 @@ class PipefishReader extends HTMLElement {
         this.makeTabs();
         await this.display(this.files[0].data);
     }
-
 
     async removePaths(paths) {
         const normalize = path => path.replace(/^\.\//, "");
@@ -491,4 +489,4 @@ function normalizeSource(source) {
     return lines.join("\n");
 }
 
-customElements.define("klee-reader", PipefishReader);
+customElements.define("klee-reader", KleeReader);

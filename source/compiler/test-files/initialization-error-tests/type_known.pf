@@ -1,4 +1,0 @@
-newtype 
-
-Qux = abstract Foo 
-

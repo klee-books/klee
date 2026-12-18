@@ -2,7 +2,7 @@ import "./klee-editor.js";
 import "./klee-service.js";
 import { setFlags } from "./assets/flags.js";
 
-class PipefishCoder extends HTMLElement {
+class KleeCoder extends HTMLElement {
     constructor() {
         super();
 
@@ -114,5 +114,5 @@ class PipefishCoder extends HTMLElement {
 
 customElements.define(
     "klee-coder",
-    PipefishCoder
+    KleeCoder
 );

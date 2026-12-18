@@ -1,5 +1,8 @@
 import { highlightMarkdown } from "./markdown-highlighter.js";
-import { initialize } from "../klee/klee-server.js";
+import {
+    hasLanguageServer,
+    getLanguageHighlighter
+} from "./language-servers.js";
 
 export const MAX_TEXT_FILE_SIZE = 512 * 1024;
 
@@ -16,13 +19,6 @@ const TEXT_TYPES = {
         editable: true,
         wrap: true,
         lineNumbers: false
-    },
-
-    ".pf": {
-        highlighting: "pipefish",
-        editable: true,
-        wrap: false,
-        lineNumbers: true
     },
 
     ".txt": {
@@ -88,6 +84,18 @@ export function classifyFile(path, data) {
         };
     }
 
+    if (hasLanguageServer(extension)) {
+        return {
+            type: "text",
+            extension,
+            editable: true,
+            wrap: false,
+            lineNumbers: true,
+            highlighting: "language",
+            size
+        };
+    }
+
     if (size > MAX_TEXT_FILE_SIZE) {
         return {
             type: "too-large",
@@ -118,10 +126,8 @@ export function decodeFileText(data) {
 
 export async function getFileHighlighter(info) {
     switch (info.highlighting) {
-        case "pipefish": {
-            const service = await initialize("", null);
-            return service.highlight;
-        }
+        case "language":
+            return getLanguageHighlighter(info.extension);
 
         case "markdown":
             return highlightMarkdown;

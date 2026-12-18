@@ -5,7 +5,7 @@ import { initializeLanguageService } from "./assets/language-servers.js";
 // Original file contents, shared by all services using the same VFS.
 const originalFiles = new WeakMap();
 
-class PipefishService extends HTMLElement {
+class KleeService extends HTMLElement {
     constructor() {
         super();
 
@@ -119,7 +119,7 @@ class PipefishService extends HTMLElement {
         }
 
         if (!this.filepath) {
-            throw new Error("No Pipefish source file was found");
+            throw new Error("No source file was found");
         }
 
         this.service = await initializeLanguageService(
@@ -309,5 +309,5 @@ class PipefishService extends HTMLElement {
 
 customElements.define(
     "klee-service",
-    PipefishService
+    KleeService
 );
