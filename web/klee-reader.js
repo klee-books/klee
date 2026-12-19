@@ -1,6 +1,5 @@
 import "./klee-text.js";
 import { setFlags } from "./assets/flags.js";
-import { initialize } from "./klee/klee-server.js";
 
 import {
     classifyFile,
@@ -121,9 +120,6 @@ class KleeReader extends HTMLElement {
 
     async build(fileExtractor, vfs) {
         await this.initialization;
-
-        const service = await initialize("", null);
-        this.highlighter = service.highlight;
 
         if (fileExtractor) {
             this.fileExtractor = fileExtractor;
