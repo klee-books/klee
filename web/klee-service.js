@@ -128,19 +128,58 @@ class KleeService extends HTMLElement {
             this.vfs
         );
 
-        await this.updateErrorReport(
-            this.service.errorReport ??
-            this.service.initializationError
-        );
+        if (this.service.initializationError) {
+            throw new Error(this.service.initializationError);
+        }
+
+        await this.updateErrorReport(this.service.errorReport);
 
         this.source = source;
         return this.service;
     }
 
     async updateErrorReport(errorReport) {
-        this.compileTimeErrors = errorReport
-            ? this.renderer.renderMarkdown(errorReport)
-            : "";
+        if (!Array.isArray(errorReport)) {
+            this.compileTimeErrors = [];
+            return;
+        }
+
+        this.compileTimeErrors = errorReport.map((error, index) => {
+            const messageHtml = this.renderer.renderMarkdown(
+                error.message
+            );
+
+            const explanationHtml = this.renderer.renderMarkdown(
+                error.explanation
+            );
+
+            const location = error.startLine === null
+                ? ""
+                : ` at line <span style="color: yellow">${error.startLine}</span>` +
+                ` position <span style="color: yellow">${error.startPosition}</span>` +
+                ` of <span style="color: cyan">"${this.escapeHtml(error.sourceFile)}"</span>`;
+
+            const displayHtml =
+                `<span style="color: red">Error</span>: ` +
+                `${messageHtml}${location}.`;
+
+            return {
+                ...error,
+                index,
+                messageHtml,
+                explanationHtml,
+                displayHtml
+            };
+        });
+    }
+
+    escapeHtml(value) {
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#39;");
     }
 
     async getErrorReport() {
