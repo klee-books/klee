@@ -14,7 +14,7 @@
 
     --inline-code-background: var(--code-background);
 
-    /* Syntax highlighting */
+    /* Syntax highlighting (the ones I use for Pipefish) */
 
     --highlight-keyword: #4b69c6;
     --highlight-constant-numeric: #9c5d27;
@@ -25,6 +25,90 @@
     --highlight-comment: #aaaaaa;
     --highlight-comment-documentation: #965d27;
     --highlight-entity-name-function: #aa3731;
+
+    /* Additional TextMate scopes */
+
+    --highlight-invalid: #cd3131;
+    --highlight-invalid-illegal: #660000;
+    --highlight-keyword-operator: #777777;
+
+    --highlight-storage: #4b69c6;
+    --highlight-storage-type: #7a3e9d;
+    --highlight-support-type: #7a3e9d;
+
+    --highlight-constant-language: #9c5d27;
+    --highlight-support-constant: #9c5d27;
+    --highlight-variable-language: #9c5d27;
+
+    --highlight-variable: #7a3e9d;
+    --highlight-support-variable: #7a3e9d;
+    --highlight-support-function: #aa3731;
+
+    --highlight-entity-name-namespace: #7a3e9d;
+    --highlight-entity-name-scope-resolution: #7a3e9d;
+    --highlight-entity-other-inherited-class: #7a3e9d;
+    --highlight-support-class: #7a3e9d;
+    --highlight-entity-name-exception: #660000;
+
+    --highlight-constant-character: #9c5d27;
+    --highlight-constant-character-escape: #777777;
+    --highlight-constant-character-entity: #9c5d27;
+    --highlight-constant-other-symbol: #9c5d27;
+    --highlight-string-regexp: #4b69c6;
+
+    --highlight-punctuation: #777777;
+    --highlight-entity-name-tag: #4b69c6;
+    --highlight-entity-other-attribute-name: #8190a0;
+    --highlight-entity-other-attribute-name-html: #8190a0;
+
+    --highlight-meta-tag: #91b3e0;
+    --highlight-meta-tag-sgml-doctype: #aaaaaa;
+    --highlight-punctuation-definition-tag: #91b3e0;
+    --highlight-punctuation-definition-tag-html: #91b3e0;
+    --highlight-punctuation-definition-tag-begin-html: #91b3e0;
+    --highlight-punctuation-definition-tag-end-html: #91b3e0;
+    --highlight-punctuation-definition-entity: #9c5d27;
+
+    --highlight-meta-selector: #7a3e9d;
+    --highlight-entity-name-tag-css: #7a3e9d;
+    --highlight-entity-name-tag-less: #7a3e9d;
+    --highlight-meta-property-name: #9c5d27;
+    --highlight-support-type-property-name: #9c5d27;
+    --highlight-meta-property-value: #448c27;
+    --highlight-support-constant-property-value: #448c27;
+    --highlight-constant-other: #448c27;
+
+    --highlight-keyword-other-important: #4b69c6;
+
+    --highlight-markup-changed: #000000;
+    --highlight-markup-deleted: #000000;
+    --highlight-markup-error: #660000;
+    --highlight-markup-inserted: #000000;
+    --highlight-meta-link: #4b69c6;
+    --highlight-markup-output: #777777;
+    --highlight-markup-raw: #777777;
+    --highlight-markup-prompt: #777777;
+    --highlight-markup-heading: #aa3731;
+    --highlight-markup-bold: #448c27;
+    --highlight-markup-italic: #448c27;
+    --highlight-markup-traceback: #660000;
+    --highlight-markup-quote: #7a3e9d;
+    --highlight-markup-list: #4b69c6;
+    --highlight-markup-inline-raw: #9c5d27;
+
+    --highlight-meta-diff-range: #434343;
+    --highlight-meta-diff-index: #434343;
+    --highlight-meta-separator: #434343;
+    --highlight-meta-diff-header-from-file: #4b69c6;
+    --highlight-meta-diff-header-to-file: #4b69c6;
+    --highlight-markup-deleted-diff: #c73d20;
+    --highlight-markup-changed-diff: #9c5d27;
+    --highlight-markup-inserted-diff: #448c27;
+
+    --highlight-punctuation-definition-tag-js: #91b3e0;
+    --highlight-punctuation-definition-tag-begin-js: #91b3e0;
+    --highlight-punctuation-definition-tag-end-js: #91b3e0;
+    --highlight-meta-jsx-children-js: #333333;
 
     /* Bracket colours. */
 
@@ -107,6 +191,183 @@
     --highlight-comment-documentation: #569cd6;
     --highlight-entity-name-function: #dcdcaa;
 
+    /* Additional TextMate scopes */
+
+    --highlight-invalid: #f44747;
+    --highlight-invalid-illegal: #f44747;
+    --highlight-keyword-operator: #d4d4d4;
+
+    --highlight-storage: #569cd6;
+    --highlight-storage-type: #4ec9b0;
+    --highlight-support-type: #4ec9b0;
+
+    --highlight-constant-language: #569cd6;
+    --highlight-support-constant: #4ec9b0;
+    --highlight-variable-language: #569cd6;
+
+    --highlight-variable: #9cdcfe;
+    --highlight-support-variable: #9cdcfe;
+    --highlight-support-function: #dcdcaa;
+
+    --highlight-entity-name-namespace: #4ec9b0;
+    --highlight-entity-name-scope-resolution: #4ec9b0;
+    --highlight-entity-other-inherited-class: #4ec9b0;
+    --highlight-support-class: #4ec9b0;
+    --highlight-entity-name-exception: #d4d4d4;
+
+    --highlight-constant-character: #569cd6;
+    --highlight-constant-character-escape: #d7ba7d;
+    --highlight-constant-character-entity: #569cd6;
+    --highlight-constant-other-symbol: #d4d4d4;
+    --highlight-string-regexp: #d16969;
+
+    --highlight-punctuation: #d4d4d4;
+    --highlight-entity-name-tag: #569cd6;
+    --highlight-entity-other-attribute-name: #9cdcfe;
+    --highlight-entity-other-attribute-name-html: #9cdcfe;
+
+    --highlight-meta-tag: #808080;
+    --highlight-meta-tag-sgml-doctype: #d4d4d4;
+    --highlight-punctuation-definition-tag: #808080;
+    --highlight-punctuation-definition-tag-html: #808080;
+    --highlight-punctuation-definition-tag-begin-html: #808080;
+    --highlight-punctuation-definition-tag-end-html: #808080;
+    --highlight-punctuation-definition-entity: #d4d4d4;
+
+    --highlight-meta-selector: #d7ba7d;
+    --highlight-entity-name-tag-css: #d7ba7d;
+    --highlight-entity-name-tag-less: #d7ba7d;
+    --highlight-meta-property-name: #d7ba7d;
+    --highlight-support-type-property-name: #9cdcfe;
+    --highlight-meta-property-value: #ce9178;
+    --highlight-support-constant-property-value: #ce9178;
+    --highlight-constant-other: #ce9178;
+
+    --highlight-keyword-other-important: #d4d4d4;
+
+    --highlight-markup-changed: #569cd6;
+    --highlight-markup-deleted: #ce9178;
+    --highlight-markup-error: #f44747;
+    --highlight-markup-inserted: #b5cea8;
+    --highlight-meta-link: #9cdcfe;
+    --highlight-markup-output: #d4d4d4;
+    --highlight-markup-raw: #ce9178;
+    --highlight-markup-prompt: #d4d4d4;
+    --highlight-markup-heading: #569cd6;
+    --highlight-markup-bold: #569cd6;
+    --highlight-markup-italic: #c586c0;
+    --highlight-markup-traceback: #d4d4d4;
+    --highlight-markup-quote: #6a9955;
+    --highlight-markup-list: #6796e6;
+    --highlight-markup-inline-raw: #ce9178;
+
+    --highlight-meta-diff-range: #d4d4d4;
+    --highlight-meta-diff-index: #d4d4d4;
+    --highlight-meta-separator: #d4d4d4;
+    --highlight-meta-diff-header-from-file: #569cd6;
+    --highlight-meta-diff-header-to-file: #569cd6;
+    --highlight-markup-deleted-diff: #ce9178;
+    --highlight-markup-changed-diff: #569cd6;
+    --highlight-markup-inserted-diff: #b5cea8;
+
+    --highlight-punctuation-definition-tag-js: #808080;
+    --highlight-punctuation-definition-tag-begin-js: #808080;
+    --highlight-punctuation-definition-tag-end-js: #808080;
+    --highlight-meta-jsx-children-js: #d4d4d4;
+
+    /* Dark Modern only: additional scope colors */
+
+    --highlight-entity-name-operator-custom-literal: #dcdcaa;
+    --highlight-support-constant-handlebars: #dcdcaa;
+    --highlight-meta-definition-variable-name: #9cdcfe;
+    --highlight-entity-name-variable: #9cdcfe;
+    --highlight-constant-other-placeholder: #9cdcfe;
+    --highlight-variable-other-enummember: #4fc1ff;
+    --highlight-meta-object-literal-key: #9cdcfe;
+
+    --highlight-support-constant-font-name: #ce9178;
+    --highlight-support-constant-media-type: #ce9178;
+    --highlight-support-constant-media: #ce9178;
+    --highlight-constant-other-color-rgb-value: #ce9178;
+    --highlight-constant-other-rgb-value: #ce9178;
+    --highlight-support-constant-color: #ce9178;
+
+    --highlight-punctuation-definition-group-regexp: #ce9178;
+    --highlight-punctuation-definition-group-assertion-regexp: #ce9178;
+    --highlight-punctuation-definition-character-class-regexp: #ce9178;
+    --highlight-punctuation-character-set-begin-regexp: #ce9178;
+    --highlight-punctuation-character-set-end-regexp: #ce9178;
+    --highlight-keyword-operator-negation-regexp: #ce9178;
+    --highlight-support-other-parenthesis-regexp: #ce9178;
+
+    --highlight-constant-character-character-class-regexp: #d16969;
+    --highlight-constant-other-character-class-set-regexp: #d16969;
+    --highlight-constant-other-character-class-regexp: #d16969;
+    --highlight-constant-character-set-regexp: #d16969;
+
+    --highlight-keyword-operator-or-regexp: #dcdcaa;
+    --highlight-keyword-control-anchor-regexp: #dcdcaa;
+    --highlight-keyword-operator-quantifier-regexp: #d7ba7d;
+
+    --highlight-constant-other-option: #569cd6;
+    --highlight-entity-name-label: #c8c8c8;
+
+    --highlight-meta-type-cast-expr: #4ec9b0;
+    --highlight-meta-type-new-expr: #4ec9b0;
+    --highlight-support-constant-math: #4ec9b0;
+    --highlight-support-constant-dom: #4ec9b0;
+    --highlight-support-constant-json: #4ec9b0;
+    --highlight-entity-other-attribute: #4ec9b0;
+    --highlight-entity-name-class: #4ec9b0;
+
+    --highlight-keyword-other-using: #c586c0;
+    --highlight-keyword-other-directive-using: #c586c0;
+    --highlight-keyword-other-operator: #c586c0;
+    --highlight-entity-name-operator: #c586c0;
+    --highlight-keyword-operator-delete: #c586c0;
+
+    --highlight-meta-preprocessor: #569cd6;
+    --highlight-entity-name-function-preprocessor: #569cd6;
+    --highlight-meta-preprocessor-string: #ce9178;
+    --highlight-meta-preprocessor-numeric: #b5cea8;
+    --highlight-meta-structure-dictionary-key-python: #9cdcfe;
+    --highlight-meta-diff-header: #569cd6;
+
+    --highlight-string-tag: #ce9178;
+    --highlight-string-value: #ce9178;
+    --highlight-meta-embedded-assembly: #ce9178;
+
+    --highlight-punctuation-definition-template-expression-begin: #569cd6;
+    --highlight-punctuation-definition-template-expression-end: #569cd6;
+    --highlight-punctuation-section-embedded: #569cd6;
+    --highlight-meta-template-expression: #d4d4d4;
+
+    --highlight-support-type-vendored-property-name: #9cdcfe;
+    --highlight-support-type-property-name: #9cdcfe;
+    --highlight-source-css-variable: #9cdcfe;
+    --highlight-source-coffee-embedded: #9cdcfe;
+
+    --highlight-keyword-operator-new: #569cd6;
+    --highlight-keyword-operator-expression: #569cd6;
+    --highlight-keyword-operator-cast: #569cd6;
+    --highlight-keyword-operator-sizeof: #569cd6;
+    --highlight-keyword-operator-alignof: #569cd6;
+    --highlight-keyword-operator-typeid: #569cd6;
+    --highlight-keyword-operator-alignas: #569cd6;
+    --highlight-keyword-operator-instanceof: #569cd6;
+    --highlight-keyword-operator-logical-python: #569cd6;
+    --highlight-keyword-operator-wordlike: #569cd6;
+    --highlight-keyword-other-unit: #b5cea8;
+
+    --highlight-support-function-git-rebase: #9cdcfe;
+    --highlight-constant-sha-git-rebase: #b5cea8;
+
+    --highlight-storage-modifier: #569cd6;
+    --highlight-storage-modifier-noexcept: #569cd6;
+    --highlight-storage-modifier-import-java: #d4d4d4;
+    --highlight-storage-modifier-package-java: #d4d4d4;
+    --highlight-variable-language-wildcard-java: #d4d4d4;
+
     --bracket-0: #ffd700;
     --bracket-1: #da70d6;
     --bracket-2: #179fff;
@@ -167,6 +428,183 @@
 .entity-name-function {
     color: var(--highlight-entity-name-function);
 }
+
+/* Additional TextMate selectors */
+
+.invalid { color: var(--highlight-invalid); }
+.invalid-illegal { color: var(--highlight-invalid-illegal); }
+.keyword-operator { color: var(--highlight-keyword-operator); }
+
+.storage { color: var(--highlight-storage); }
+.storage-type { color: var(--highlight-storage-type); }
+.support-type { color: var(--highlight-support-type); }
+
+.constant-language { color: var(--highlight-constant-language); }
+.support-constant { color: var(--highlight-support-constant); }
+.variable-language { color: var(--highlight-variable-language); }
+
+.variable { color: var(--highlight-variable); }
+.support-variable { color: var(--highlight-support-variable); }
+.support-function { color: var(--highlight-support-function); }
+
+.entity-name-namespace { color: var(--highlight-entity-name-namespace); }
+.entity-name-scope-resolution { color: var(--highlight-entity-name-scope-resolution); }
+.entity-other-inherited-class { color: var(--highlight-entity-other-inherited-class); }
+.support-class { color: var(--highlight-support-class); }
+.entity-name-exception { color: var(--highlight-entity-name-exception); }
+
+.constant-character { color: var(--highlight-constant-character); }
+.constant-character-escape { color: var(--highlight-constant-character-escape); }
+.constant-character-entity { color: var(--highlight-constant-character-entity); }
+.constant-other-symbol { color: var(--highlight-constant-other-symbol); }
+.string-regexp { color: var(--highlight-string-regexp); }
+
+.punctuation { color: var(--highlight-punctuation); }
+.entity-name-tag { color: var(--highlight-entity-name-tag); }
+.entity-other-attribute-name { color: var(--highlight-entity-other-attribute-name); }
+.entity-other-attribute-name-html { color: var(--highlight-entity-other-attribute-name-html); }
+
+.meta-tag { color: var(--highlight-meta-tag); }
+.meta-tag-sgml-doctype { color: var(--highlight-meta-tag-sgml-doctype); }
+.punctuation-definition-tag { color: var(--highlight-punctuation-definition-tag); }
+.punctuation-definition-tag-html { color: var(--highlight-punctuation-definition-tag-html); }
+.punctuation-definition-tag-begin-html { color: var(--highlight-punctuation-definition-tag-begin-html); }
+.punctuation-definition-tag-end-html { color: var(--highlight-punctuation-definition-tag-end-html); }
+.punctuation-definition-entity { color: var(--highlight-punctuation-definition-entity); }
+
+.meta-selector { color: var(--highlight-meta-selector); }
+.entity-name-tag-css { color: var(--highlight-entity-name-tag-css); }
+.entity-name-tag-less { color: var(--highlight-entity-name-tag-less); }
+.meta-property-name { color: var(--highlight-meta-property-name); }
+.support-type-property-name { color: var(--highlight-support-type-property-name); }
+.meta-property-value { color: var(--highlight-meta-property-value); }
+.support-constant-property-value { color: var(--highlight-support-constant-property-value); }
+.constant-other { color: var(--highlight-constant-other); }
+
+.keyword-other-important { color: var(--highlight-keyword-other-important); }
+
+.markup-changed { color: var(--highlight-markup-changed); }
+.markup-deleted { color: var(--highlight-markup-deleted); }
+.markup-error { color: var(--highlight-markup-error); }
+.markup-inserted { color: var(--highlight-markup-inserted); }
+.meta-link { color: var(--highlight-meta-link); }
+.markup-output { color: var(--highlight-markup-output); }
+.markup-raw { color: var(--highlight-markup-raw); }
+.markup-prompt { color: var(--highlight-markup-prompt); }
+.markup-heading { color: var(--highlight-markup-heading); }
+.markup-bold { color: var(--highlight-markup-bold); }
+.markup-italic { color: var(--highlight-markup-italic); }
+.markup-traceback { color: var(--highlight-markup-traceback); }
+.markup-quote { color: var(--highlight-markup-quote); }
+.markup-list { color: var(--highlight-markup-list); }
+.markup-inline-raw { color: var(--highlight-markup-inline-raw); }
+
+.meta-diff-range { color: var(--highlight-meta-diff-range); }
+.meta-diff-index { color: var(--highlight-meta-diff-index); }
+.meta-separator { color: var(--highlight-meta-separator); }
+.meta-diff-header-from-file { color: var(--highlight-meta-diff-header-from-file); }
+.meta-diff-header-to-file { color: var(--highlight-meta-diff-header-to-file); }
+.markup-deleted-diff { color: var(--highlight-markup-deleted-diff); }
+.markup-changed-diff { color: var(--highlight-markup-changed-diff); }
+.markup-inserted-diff { color: var(--highlight-markup-inserted-diff); }
+
+.punctuation-definition-tag-js { color: var(--highlight-punctuation-definition-tag-js); }
+.punctuation-definition-tag-begin-js { color: var(--highlight-punctuation-definition-tag-begin-js); }
+.punctuation-definition-tag-end-js { color: var(--highlight-punctuation-definition-tag-end-js); }
+.meta-jsx-children-js { color: var(--highlight-meta-jsx-children-js); }
+
+/* Additional selectors for Dark Modern */
+
+.entity-name-operator-custom-literal { color: var(--highlight-entity-name-operator-custom-literal); }
+.support-constant-handlebars { color: var(--highlight-support-constant-handlebars); }
+.meta-definition-variable-name { color: var(--highlight-meta-definition-variable-name); }
+.entity-name-variable { color: var(--highlight-entity-name-variable); }
+.constant-other-placeholder { color: var(--highlight-constant-other-placeholder); }
+.variable-other-enummember { color: var(--highlight-variable-other-enummember); }
+.meta-object-literal-key { color: var(--highlight-meta-object-literal-key); }
+
+.support-constant-font-name { color: var(--highlight-support-constant-font-name); }
+.support-constant-media-type { color: var(--highlight-support-constant-media-type); }
+.support-constant-media { color: var(--highlight-support-constant-media); }
+.constant-other-color-rgb-value { color: var(--highlight-constant-other-color-rgb-value); }
+.constant-other-rgb-value { color: var(--highlight-constant-other-rgb-value); }
+.support-constant-color { color: var(--highlight-support-constant-color); }
+
+.punctuation-definition-group-regexp { color: var(--highlight-punctuation-definition-group-regexp); }
+.punctuation-definition-group-assertion-regexp { color: var(--highlight-punctuation-definition-group-assertion-regexp); }
+.punctuation-definition-character-class-regexp { color: var(--highlight-punctuation-definition-character-class-regexp); }
+.punctuation-character-set-begin-regexp { color: var(--highlight-punctuation-character-set-begin-regexp); }
+.punctuation-character-set-end-regexp { color: var(--highlight-punctuation-character-set-end-regexp); }
+.keyword-operator-negation-regexp { color: var(--highlight-keyword-operator-negation-regexp); }
+.support-other-parenthesis-regexp { color: var(--highlight-support-other-parenthesis-regexp); }
+
+.constant-character-character-class-regexp { color: var(--highlight-constant-character-character-class-regexp); }
+.constant-other-character-class-set-regexp { color: var(--highlight-constant-other-character-class-set-regexp); }
+.constant-other-character-class-regexp { color: var(--highlight-constant-other-character-class-regexp); }
+.constant-character-set-regexp { color: var(--highlight-constant-character-set-regexp); }
+
+.keyword-operator-or-regexp { color: var(--highlight-keyword-operator-or-regexp); }
+.keyword-control-anchor-regexp { color: var(--highlight-keyword-control-anchor-regexp); }
+.keyword-operator-quantifier-regexp { color: var(--highlight-keyword-operator-quantifier-regexp); }
+
+.constant-other-option { color: var(--highlight-constant-other-option); }
+.entity-name-label { color: var(--highlight-entity-name-label); }
+
+.meta-type-cast-expr { color: var(--highlight-meta-type-cast-expr); }
+.meta-type-new-expr { color: var(--highlight-meta-type-new-expr); }
+.support-constant-math { color: var(--highlight-support-constant-math); }
+.support-constant-dom { color: var(--highlight-support-constant-dom); }
+.support-constant-json { color: var(--highlight-support-constant-json); }
+.entity-other-attribute { color: var(--highlight-entity-other-attribute); }
+.entity-name-class { color: var(--highlight-entity-name-class); }
+
+.keyword-other-using { color: var(--highlight-keyword-other-using); }
+.keyword-other-directive-using { color: var(--highlight-keyword-other-directive-using); }
+.keyword-other-operator { color: var(--highlight-keyword-other-operator); }
+.entity-name-operator { color: var(--highlight-entity-name-operator); }
+.keyword-operator-delete { color: var(--highlight-keyword-operator-delete); }
+
+.meta-preprocessor { color: var(--highlight-meta-preprocessor); }
+.entity-name-function-preprocessor { color: var(--highlight-entity-name-function-preprocessor); }
+.meta-preprocessor-string { color: var(--highlight-meta-preprocessor-string); }
+.meta-preprocessor-numeric { color: var(--highlight-meta-preprocessor-numeric); }
+.meta-structure-dictionary-key-python { color: var(--highlight-meta-structure-dictionary-key-python); }
+.meta-diff-header { color: var(--highlight-meta-diff-header); }
+
+.string-tag { color: var(--highlight-string-tag); }
+.string-value { color: var(--highlight-string-value); }
+.meta-embedded-assembly { color: var(--highlight-meta-embedded-assembly); }
+
+.punctuation-definition-template-expression-begin { color: var(--highlight-punctuation-definition-template-expression-begin); }
+.punctuation-definition-template-expression-end { color: var(--highlight-punctuation-definition-template-expression-end); }
+.punctuation-section-embedded { color: var(--highlight-punctuation-section-embedded); }
+.meta-template-expression { color: var(--highlight-meta-template-expression); }
+
+.support-type-vendored-property-name { color: var(--highlight-support-type-vendored-property-name); }
+.support-type-property-name { color: var(--highlight-support-type-property-name); }
+.source-css-variable { color: var(--highlight-source-css-variable); }
+.source-coffee-embedded { color: var(--highlight-source-coffee-embedded); }
+
+.keyword-operator-new { color: var(--highlight-keyword-operator-new); }
+.keyword-operator-expression { color: var(--highlight-keyword-operator-expression); }
+.keyword-operator-cast { color: var(--highlight-keyword-operator-cast); }
+.keyword-operator-sizeof { color: var(--highlight-keyword-operator-sizeof); }
+.keyword-operator-alignof { color: var(--highlight-keyword-operator-alignof); }
+.keyword-operator-typeid { color: var(--highlight-keyword-operator-typeid); }
+.keyword-operator-alignas { color: var(--highlight-keyword-operator-alignas); }
+.keyword-operator-instanceof { color: var(--highlight-keyword-operator-instanceof); }
+.keyword-operator-logical-python { color: var(--highlight-keyword-operator-logical-python); }
+.keyword-operator-wordlike { color: var(--highlight-keyword-operator-wordlike); }
+.keyword-other-unit { color: var(--highlight-keyword-other-unit); }
+
+.support-function-git-rebase { color: var(--highlight-support-function-git-rebase); }
+.constant-sha-git-rebase { color: var(--highlight-constant-sha-git-rebase); }
+
+.storage-modifier { color: var(--highlight-storage-modifier); }
+.storage-modifier-noexcept { color: var(--highlight-storage-modifier-noexcept); }
+.storage-modifier-import-java { color: var(--highlight-storage-modifier-import-java); }
+.storage-modifier-package-java { color: var(--highlight-storage-modifier-package-java); }
+.variable-language-wildcard-java { color: var(--highlight-variable-language-wildcard-java); }
 
 /* Bracket highlighting */
 
