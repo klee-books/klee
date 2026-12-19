@@ -40,6 +40,7 @@
     --purple: #aa00bb;
 
     /* Font */
+
     --syntax-font: "Google Sans Code", monospace;
     --syntax-font-size: 15px;
 
@@ -55,6 +56,7 @@
     --md-link: #4b69c6;
 
     /* Prevents the browser from using its own judgment. */
+
     scrollbar-color: #888 var(--background);
 }
 
@@ -128,11 +130,13 @@
     --md-link: #9cdcfe;
 }
 
-.reserved {
+/* TextMate syntax highlighting classes */
+
+.keyword {
     color: var(--highlight-keyword);
 }
 
-.number {
+.constant-numeric {
     color: var(--highlight-constant-numeric);
 }
 
@@ -140,15 +144,15 @@
     color: var(--highlight-string);
 }
 
-.constant {
+.variable-other-constant {
     color: var(--highlight-variable-other-constant);
 }
 
-.type {
+.entity-name-type {
     color: var(--highlight-entity-name-type);
 }
 
-.control {
+.keyword-control {
     color: var(--highlight-keyword-control);
 }
 
@@ -156,13 +160,15 @@
     color: var(--highlight-comment);
 }
 
-.docstring {
+.comment-documentation {
     color: var(--highlight-comment-documentation);
 }
 
-.logging {
+.entity-name-function {
     color: var(--highlight-entity-name-function);
 }
+
+/* Bracket highlighting */
 
 .bracket-0 {
     color: var(--bracket-0);
@@ -175,6 +181,8 @@
 .bracket-2 {
     color: var(--bracket-2);
 }
+
+/* General colours */
 
 .red {
     color: var(--red);
@@ -199,6 +207,8 @@
 .purple {
     color: var(--purple);
 }
+
+/* Inline code */
 
 .code {
     background-color: var(--inline-code-background);
@@ -248,4 +258,3 @@
 .md-link {
     color: var(--md-link);
 }
-

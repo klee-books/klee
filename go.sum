@@ -97,8 +97,8 @@ github.com/nakagami/firebirdsql v0.9.4 h1:dBgBksQijBPYroFLhu4NdOdtASKtMSgaTaOJ4U
 github.com/nakagami/firebirdsql v0.9.4/go.mod h1:IA0km/Oa+dvm7arlZK5lRCQJ4BHC3WUAOybfTNeXPvA=
 github.com/ncruces/go-strftime v0.1.9 h1:bY0MQC28UADQmHmaF5dgpLmImcShSi2kHU9XLdhx/f4=
 github.com/ncruces/go-strftime v0.1.9/go.mod h1:Fwc5htZGVVkseilnfgOVb9mKy6w1naJmn9CehxcKcls=
-github.com/pf-lang/pipefish v0.0.0-20261219034932-c9b918724231 h1:HtUN29gFCsgyhPEE2ejKiIpbARBzxwCDnbFHgC+Bk/Y=
-github.com/pf-lang/pipefish v0.0.0-20261219034932-c9b918724231/go.mod h1:LpbN48METbL1YXpB5cQf2dGyiWdOcDDI3PtNkou7D2w=
+github.com/pf-lang/pipefish v0.0.0-20261219184455-9348b4c55953 h1:ETBVRAKrwvQXKblWuwZVDdzCZm7v65YtacKgzRc/sa8=
+github.com/pf-lang/pipefish v0.0.0-20261219184455-9348b4c55953/go.mod h1:LpbN48METbL1YXpB5cQf2dGyiWdOcDDI3PtNkou7D2w=
 github.com/pierrec/lz4/v4 v4.1.21 h1:yOVMLb6qSIDP67pl/5F7RepeKYu/VmTyEXvuMI5d9mQ=
 github.com/pierrec/lz4/v4 v4.1.21/go.mod h1:gZWDp/Ze/IJXGXf23ltt2EXimqmTUXEy0GFuRQyBid4=
 github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c h1:+mdjkGKdHQG3305AYmdv1U2eRNDiU2ErMBj1gwrq8eQ=
