@@ -150,12 +150,9 @@ class KleeService extends HTMLElement {
                 : ` at line <Y>${error.startLine}:${error.startPosition}-${error.endPosition}<0>` +
                 ` of <C>"${error.sourceFile}"<0>.`;
 
-            const messageHtml = this.renderer.renderMarkdown(error.message)
-                .replace(/^<p>/, "")
-                .replace(/<\/p>\s*$/, "");
-
-            const displayHtml =
-                `<R>Error:<0> ${messageHtml}${location}`;  
+            const displayHtml = this.renderer.renderMarkdown(
+                `[${index}] <R>Error:<0> ${error.message}${location}`
+            );
 
             const explanationHtml = this.renderer.renderMarkdown(
                 error.explanation
