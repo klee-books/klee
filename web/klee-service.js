@@ -155,13 +155,14 @@ class KleeService extends HTMLElement {
 
             const location = error.startLine === null
                 ? ""
-                : ` at line <span style="color: yellow">${error.startLine}</span>` +
-                ` position <span style="color: yellow">${error.startPosition}</span>` +
-                ` of <span style="color: cyan">"${this.escapeHtml(error.sourceFile)}"</span>`;
+                : `<br>  at line ${error.startLine}:` +
+                `${error.startPosition}-` +
+                `${error.endPosition} of ` +
+                `"${this.escapeHtml(error.sourceFile)}".`;
 
             const displayHtml =
-                `<span style="color: red">Error</span>: ` +
-                `${messageHtml}${location}.`;
+                `<span style="color: red">${index} Error:</span> ` +
+                `${messageHtml}${location}`;
 
             return {
                 ...error,
