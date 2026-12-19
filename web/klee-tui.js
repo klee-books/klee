@@ -331,7 +331,7 @@ class KleeTui extends HTMLElement {
 
         for (const error of errorReport) {
             const entry = document.createElement("div");
-            entry.innerHTML = `${error.index} ${error.displayHtml}`;
+            entry.innerHTML = `[${error.index}] ${error.displayHtml}`;
             errors.appendChild(entry);
         }
 
