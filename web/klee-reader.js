@@ -30,7 +30,7 @@ class KleeReader extends HTMLElement {
         emptyState.className = "empty-state";
 
         const mascot = document.createElement("img");
-        mascot.src = new URL("./assets/rene.png", import.meta.url);
+        mascot.src = new URL("./assets/mythflower.png", import.meta.url);
         mascot.alt = "";
 
         const emptyMessage = document.createElement("p");
