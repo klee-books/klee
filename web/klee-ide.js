@@ -9,6 +9,10 @@ class KleeIde extends HTMLElement {
         const tui =
             document.createElement("klee-tui");
 
+        if (this.hasAttribute("language")) {
+            tui.setAttribute("language", this.getAttribute("language"));
+        }
+
         const coder =
             document.createElement("klee-coder");
 

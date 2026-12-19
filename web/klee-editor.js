@@ -46,6 +46,9 @@ class KleeEditor extends HTMLElement {
 
         const reader = document.createElement("klee-reader");
         reader.text.editable = true;
+        if (this.hasAttribute("language")) {
+            this.reader.setAttribute("language", this.getAttribute("language"));
+        }
 
         const files = document.createElement("klee-files");
 

@@ -65,6 +65,12 @@ class KleeCoder extends HTMLElement {
             await this.initialization;
         }
 
+        if (this.hasAttribute("language")) {
+            const language = this.getAttribute("language");
+            this.editor.setAttribute("language", language);
+            this.service.setAttribute("language", language);
+        }
+
         this.editor.vfs = vfs;
 
         await this.editor.build(fileExtractor);

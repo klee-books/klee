@@ -292,6 +292,11 @@ class KleeTui extends HTMLElement {
             await this.initialized;
         }
 
+        if (this.hasAttribute("language")) {
+            this.service.setAttribute("language", this.getAttribute("language"));
+        }
+
+        this.built = this.service.build(fileExtractor, vfs);
         this.built = this.service.build(fileExtractor, vfs);
         await this.built;
 
