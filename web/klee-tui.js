@@ -330,18 +330,12 @@ class KleeTui extends HTMLElement {
         const errors = document.createElement("div");
 
         for (const error of errorReport) {
-            const entry = document.createElement("div");
-            entry.innerHTML = error.displayHtml;
-            errors.appendChild(entry);
+            this.write(error.displayHtml);
         }
-
-        this.errorDisplay = errors;
-        this.transcript.appendChild(errors);
     }
 
     async do(line) {
-        const result = this.service.do(line);
-        return result;
+        return await this.service.do(line);
     }
 
     isEscaped(text, pos) {
