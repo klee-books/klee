@@ -297,7 +297,6 @@ class KleeTui extends HTMLElement {
         }
 
         this.built = this.service.build(fileExtractor, vfs);
-        this.built = this.service.build(fileExtractor, vfs);
         await this.built;
 
         const fp = await this.service.getFilepath();
@@ -319,12 +318,25 @@ class KleeTui extends HTMLElement {
     }
 
     async showCompilerErrors() {
+        this.errorDisplay?.remove();
+        this.errorDisplay = null;
+
         const errorReport = await this.service.getErrorReport();
-        if (errorReport) {
-            const errors = document.createElement("div");
-            errors.innerHTML = errorReport;
-            this.transcript.appendChild(errors);
+
+        if (!Array.isArray(errorReport) || errorReport.length === 0) {
+            return;
         }
+
+        const errors = document.createElement("div");
+
+        for (const error of errorReport) {
+            const entry = document.createElement("div");
+            entry.innerHTML = `${error.index} ${error.displayHtml}`;
+            errors.appendChild(entry);
+        }
+
+        this.errorDisplay = errors;
+        this.transcript.appendChild(errors);
     }
 
     async do(line) {
@@ -544,6 +556,7 @@ class KleeTui extends HTMLElement {
 
             const result =
                 await this.service.do(command);
+                await this.showCompilerErrors();
             if (
                 result !== undefined &&
                 result !== ""
