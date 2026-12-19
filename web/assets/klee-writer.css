@@ -28,7 +28,7 @@ klee-writer {
 }
 
 .klee-writer-editor:focus-visible {
-    outline: 2px solid var(--syntax-reserved);
+    outline: 2px solid var(--highlight-keyword);
     outline-offset: 2px;
 }
 
@@ -61,7 +61,7 @@ klee-writer {
 }
 
 .edge-toggle:hover {
-    border-color: var(--syntax-reserved);
+    border-color: var(--highlight-keyword);
 }
 
 .edge-toggle svg {
@@ -75,6 +75,6 @@ klee-writer {
 }
 
 .edge-toggle:focus-visible {
-    outline: 2px solid var(--syntax-reserved);
+    outline: 2px solid var(--highlight-keyword);
     outline-offset: 2px;
 }

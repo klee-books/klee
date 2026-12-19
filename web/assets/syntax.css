@@ -16,15 +16,15 @@
 
     /* Syntax highlighting */
 
-    --syntax-reserved: #4b69c6;
-    --syntax-number: #9c5d27;
-    --syntax-string: #448c27;
-    --syntax-constant: #9c5d27;
-    --syntax-type: #7a3e9d;
-    --syntax-control: #4b69c6;
-    --syntax-comment: #aaaaaa;
-    --syntax-docstring: #965d27;
-    --syntax-logging: #aa3731;
+    --highlight-keyword: #4b69c6;
+    --highlight-constant-numeric: #9c5d27;
+    --highlight-string: #448c27;
+    --highlight-variable-other-constant: #9c5d27;
+    --highlight-entity-name-type: #7a3e9d;
+    --highlight-keyword-control: #4b69c6;
+    --highlight-comment: #aaaaaa;
+    --highlight-comment-documentation: #965d27;
+    --highlight-entity-name-function: #aa3731;
 
     /* Bracket colours. */
 
@@ -95,15 +95,15 @@
 
     /* Syntax highlighting */
 
-    --syntax-reserved: #5c9cd6;
-    --syntax-number: #b5cea8;
-    --syntax-string: #ce9178;
-    --syntax-constant: #4fc1ff;
-    --syntax-type: #4ec9b0;
-    --syntax-control: #c586c0;
-    --syntax-comment: #6a9955;
-    --syntax-docstring: #569cd6;
-    --syntax-logging: #dcdcaa;
+    --highlight-keyword: #5c9cd6;
+    --highlight-constant-numeric: #b5cea8;
+    --highlight-string: #ce9178;
+    --highlight-variable-other-constant: #4fc1ff;
+    --highlight-entity-name-type: #4ec9b0;
+    --highlight-keyword-control: #c586c0;
+    --highlight-comment: #6a9955;
+    --highlight-comment-documentation: #569cd6;
+    --highlight-entity-name-function: #dcdcaa;
 
     --bracket-0: #ffd700;
     --bracket-1: #da70d6;
@@ -129,39 +129,39 @@
 }
 
 .reserved {
-    color: var(--syntax-reserved);
+    color: var(--highlight-keyword);
 }
 
 .number {
-    color: var(--syntax-number);
+    color: var(--highlight-constant-numeric);
 }
 
 .string {
-    color: var(--syntax-string);
+    color: var(--highlight-string);
 }
 
 .constant {
-    color: var(--syntax-constant);
+    color: var(--highlight-variable-other-constant);
 }
 
 .type {
-    color: var(--syntax-type);
+    color: var(--highlight-entity-name-type);
 }
 
 .control {
-    color: var(--syntax-control);
+    color: var(--highlight-keyword-control);
 }
 
 .comment {
-    color: var(--syntax-comment);
+    color: var(--highlight-comment);
 }
 
 .docstring {
-    color: var(--syntax-docstring);
+    color: var(--highlight-comment-documentation);
 }
 
 .logging {
-    color: var(--syntax-logging);
+    color: var(--highlight-entity-name-function);
 }
 
 .bracket-0 {
