@@ -145,29 +145,22 @@ class KleeService extends HTMLElement {
         }
 
         this.compileTimeErrors = errorReport.map((error, index) => {
-            const messageHtml = this.renderer.renderMarkdown(
-                error.message
+            const location = error.startLine === null
+                ? ""
+                : ` at line <Y>${error.startLine}:${error.startPosition}-${error.endPosition}</0>` +
+                ` of <C>"${error.sourceFile}"</0>.`;
+
+            const displayHtml = this.renderer.renderMarkdown(
+                `<R>Error:</0> ${error.message}${location}`
             );
 
             const explanationHtml = this.renderer.renderMarkdown(
                 error.explanation
             );
 
-            const location = error.startLine === null
-                ? ""
-                : `<br>  at line ${error.startLine}:` +
-                `${error.startPosition}-` +
-                `${error.endPosition} of ` +
-                `"${this.escapeHtml(error.sourceFile)}".`;
-
-            const displayHtml =
-                `<span style="color: red">${index} Error:</span> ` +
-                `${messageHtml}${location}`;
-
             return {
                 ...error,
                 index,
-                messageHtml,
                 explanationHtml,
                 displayHtml
             };
