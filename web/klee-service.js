@@ -198,7 +198,11 @@ class KleeService extends HTMLElement {
     }
 
     async compileMain() {
-        await this.do("");
+        if (!this.service) {
+            throw new Error("Service has not been initialized");
+        }
+
+        return this.handleResult(this.service.initializationResult);
     }
 
     parseDirectory(lines) {
@@ -239,13 +243,7 @@ class KleeService extends HTMLElement {
         return entries;
     }
 
-    async do(line) {
-        if (!this.service) {
-            throw new Error("Service has not been initialized");
-        }
-
-        const response = await this.service.do(line);
-
+    async handleResult(response) {
         if (response?.ok === false) {
             throw new Error(response.error);
         }
@@ -253,6 +251,16 @@ class KleeService extends HTMLElement {
         await this.updateErrorReport(response.errorReport);
 
         return response.result;
+    }
+
+    async do(line) {
+        if (!this.service) {
+            throw new Error("Service has not been initialized");
+        }
+
+        const response = await this.service.do(line);
+
+        return this.handleResult(response);
     }
 
     async highlight(source) {
