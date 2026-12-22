@@ -297,7 +297,14 @@ class KleeTui extends HTMLElement {
         }
 
         this.built = this.service.build(fileExtractor, vfs);
+        this.built = this.service.build(fileExtractor, vfs);
         await this.built;
+
+        const result = await this.service.compile();
+
+        if (result !== undefined && result !== "") {
+            this.write(result);
+        }
 
         const fp = await this.service.getFilepath();
         this.promptLabel.textContent = getFilenameWithoutExtension(fp);

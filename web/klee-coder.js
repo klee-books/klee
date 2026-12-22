@@ -26,6 +26,7 @@ class KleeCoder extends HTMLElement {
         this.editor = editor;
         editor.service = service;
         this.dirty = false;
+        this.compiled = false;
         this.source = null;
 
         editor.addEventListener("change", () => {
@@ -88,12 +89,13 @@ class KleeCoder extends HTMLElement {
 
         await this.initialization;
 
-        if (!this.dirty) {
+        if (!this.dirty && this.compiled) {
             return;
         }
 
         const result = await this.service.compileMain();
         this.dirty = false;
+        this.compiled = true;
         return result;
     }
 
