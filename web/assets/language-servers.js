@@ -1,4 +1,5 @@
 const LANGUAGE_SERVER = new Map([
+    ["lua", new URL("https://klee-books.github.io/lua-server/")],
     ["pf", new URL("https://pf-lang.github.io/pipefish/klee/")],
 ]);
 
