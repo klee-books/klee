@@ -92,8 +92,9 @@ class KleeCoder extends HTMLElement {
             return;
         }
 
-        await this.service.compileMain();
+        const result = await this.service.compileMain();
         this.dirty = false;
+        return result;
     }
 
     async getErrorReport() {
