@@ -2,6 +2,7 @@ import "./klee-ide.js";
 import { renderMermaid } from "./assets/mermaid.js";
 import { VFS } from "./assets/vfs.js";
 import { loadRenderer } from "./assets/renderer-wasm.js";
+import { resetMainFileCounter } from "./klee-service.js";
 
 class PfPage extends HTMLElement {
     static get observedAttributes() {
@@ -30,6 +31,8 @@ class PfPage extends HTMLElement {
     }
 
     async load() {
+        resetMainFileCounter();
+
         const renderer = await loadRenderer();
 
         const src = this.getAttribute("src");

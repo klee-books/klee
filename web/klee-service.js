@@ -5,30 +5,12 @@ import { initializeLanguageService } from "./assets/language-servers.js";
 // Original file contents, shared by all services using the same VFS.
 const originalFiles = new WeakMap();
 
-// Next service number, shared by all services using the same VFS.
-const nextServiceNumber = new WeakMap();
+const generatedFiles = new WeakMap();
 
-function allocateMainPath(vfs, extension) {
-    const filenames = vfs.getFilenames(".", true);
-    const used = new Set();
+let mainFileCounter = 0;
 
-    for (const filename of filenames) {
-        const match = filename.match(/(?:^|\/)main-(\d+)\.[^/]+$/);
-
-        if (match) {
-            used.add(Number(match[1]));
-        }
-    }
-
-    let number = nextServiceNumber.get(vfs) ?? 0;
-
-    while (used.has(number)) {
-        number++;
-    }
-
-    nextServiceNumber.set(vfs, number + 1);
-
-    return `main-${number}.${extension}`;
+export function resetMainFileCounter() {
+    mainFileCounter = 0;
 }
 
 class KleeService extends HTMLElement {
@@ -115,7 +97,7 @@ class KleeService extends HTMLElement {
         } else {
             files = [
                 {
-                    path: allocateMainPath(this.vfs, this.language),
+                    path: this.allocateMainFilename(),
                     data: new TextEncoder().encode(source)
                 }
             ];
@@ -132,7 +114,12 @@ class KleeService extends HTMLElement {
 
             this.rememberOriginalFile(file.path, file.data);
 
-            if (!this.vfs.fileExists(file.path)) {
+            const generated = generatedFiles.get(this.vfs);
+
+            if (
+                !this.vfs.fileExists(file.path) ||
+                generated?.has(this.vfs.normalize(file.path))
+            ) {
                 const slash = file.path.lastIndexOf("/");
 
                 if (slash !== -1) {
@@ -368,6 +355,38 @@ class KleeService extends HTMLElement {
 
             if (belongs) {
                 this.vfs.writeFile(file, original);
+            }
+        }
+    }
+
+    // When generating services from code, we create source files main-0.uvw, main-1.xyz
+    // etc so that they exist in the file system like everything else.
+    allocateMainFilename() {
+        let generated = generatedFiles.get(this.vfs);
+
+        if (!generated) {
+            generated = new Set();
+            generatedFiles.set(this.vfs, generated);
+        }
+
+        while (true) {
+            const number = mainFileCounter++;
+            const prefix = `main-${number}.`;
+
+            const collision = this.vfs
+                .getFilenames(".", true)
+                .some(path => {
+                    if (!path.startsWith(prefix)) {
+                        return false;
+                    }
+
+                    return !generated.has(this.vfs.normalize(path));
+                });
+
+            if (!collision) {
+                const filename = `main-${number}.${this.language}`;
+                generated.add(this.vfs.normalize(filename));
+                return filename;
             }
         }
     }
