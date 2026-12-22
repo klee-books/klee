@@ -5,6 +5,32 @@ import { initializeLanguageService } from "./assets/language-servers.js";
 // Original file contents, shared by all services using the same VFS.
 const originalFiles = new WeakMap();
 
+// Next service number, shared by all services using the same VFS.
+const nextServiceNumber = new WeakMap();
+
+function allocateMainPath(vfs, extension) {
+    const filenames = vfs.getFilenames(".", true);
+    const used = new Set();
+
+    for (const filename of filenames) {
+        const match = filename.match(/(?:^|\/)main-(\d+)\.[^/]+$/);
+
+        if (match) {
+            used.add(Number(match[1]));
+        }
+    }
+
+    let number = nextServiceNumber.get(vfs) ?? 0;
+
+    while (used.has(number)) {
+        number++;
+    }
+
+    nextServiceNumber.set(vfs, number + 1);
+
+    return `main-${number}.${extension}`;
+}
+
 class KleeService extends HTMLElement {
     constructor() {
         super();
@@ -89,7 +115,7 @@ class KleeService extends HTMLElement {
         } else {
             files = [
                 {
-                    path: "main.pf",
+                    path: allocateMainPath(this.vfs, this.language),
                     data: new TextEncoder().encode(source)
                 }
             ];
@@ -99,8 +125,7 @@ class KleeService extends HTMLElement {
 
         for (const file of files) {
             if (
-                !this.filepath &&
-                file.path.endsWith(".pf")
+                !this.filepath && file.path.endsWith(`.${this.language}`)
             ) {
                 this.filepath = file.path;
             }
