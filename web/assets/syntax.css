@@ -381,14 +381,14 @@
 
     /* Highlighting for raw markdown */
 
-    --md-body: #cccccc;
-    --md-heading: #569cd6;
-    --md-bold: #569cd6;
-    --md-italic: #cccccc;
-    --md-quote: #6a9955;
-    --md-list: #d7ba7d;
-    --md-inline-code: #ce9178;
-    --md-link: #9cdcfe;
+    --md-body: #333333;
+    --md-heading: var(--highlight-markup-heading);
+    --md-bold: var(--highlight-markup-bold);
+    --md-italic: var(--highlight-markup-italic);
+    --md-quote: var(--highlight-markup-quote);
+    --md-list: var(--highlight-markup-list);
+    --md-inline-code: var(--highlight-constant-numeric);
+    --md-link: var(--highlight-meta-link);
 }
 
 /* TextMate syntax highlighting classes */

@@ -80,7 +80,7 @@ class KleeService extends HTMLElement {
     }
 
     getFilepath() {
-        return this.filepath;
+        return this.flags?.["service-name"] ?? this.filepath;
     }
 
     async compile(source) {
