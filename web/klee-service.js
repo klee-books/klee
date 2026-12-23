@@ -20,6 +20,7 @@ class KleeService extends HTMLElement {
         this.source = null;
         this.service = null;
         this.filepath = "";
+        this.multilineInput = false;
 
         this.fileExtractor = async (path, filename) => {
             const url = new URL(
@@ -157,10 +158,56 @@ class KleeService extends HTMLElement {
         }
 
         this.compileTimeErrors = errorReport.map((error, index) => {
-            const location = error.startLine === null
-                ? ""
-                : ` at line <Y>${error.startLine}:${error.startPosition}-${error.endPosition}<0>` +
-                ` of <C>"${error.sourceFile}"<0>.`;
+            let location = "";
+
+            if (error.sourceFile === null) {
+                if (
+                    this.multilineInput &&
+                    error.startLine !== null
+                ) {
+                    location = ` at line <Y>${error.startLine}<0>`;
+
+                    if (error.startPosition !== null) {
+                        location += `:${error.startPosition}`;
+                    }
+
+                    if (
+                        error.endLine !== null &&
+                        error.endLine !== error.startLine
+                    ) {
+                        location += `-<Y>${error.endLine}<0>`;
+
+                        if (error.endPosition !== null) {
+                            location += `:${error.endPosition}`;
+                        }
+                    } else if (error.endPosition !== null) {
+                        location += `-${error.endPosition}`;
+                    }
+
+                    location += " of TUI input.";
+                }
+            } else if (error.startLine !== null) {
+                location = ` at line <Y>${error.startLine}<0>`;
+
+                if (error.startPosition !== null) {
+                    location += `:${error.startPosition}`;
+                }
+
+                if (
+                    error.endLine !== null &&
+                    error.endLine !== error.startLine
+                ) {
+                    location += `-<Y>${error.endLine}<0>`;
+
+                    if (error.endPosition !== null) {
+                        location += `:${error.endPosition}`;
+                    }
+                } else if (error.endPosition !== null) {
+                    location += `-${error.endPosition}`;
+                }
+
+                location += ` of <C>"${error.sourceFile}"<0>.`;
+            }
 
             const displayHtml = this.renderer.renderMarkdown(
                 `[${index}] <R>Error:<0> ${error.message}${location}`
@@ -269,6 +316,8 @@ class KleeService extends HTMLElement {
         if (!this.service) {
             throw new Error("Service has not been initialized");
         }
+
+        this.multilineInput = line.includes("\n");
 
         const response = await this.service.do(line);
 
