@@ -74,8 +74,8 @@ class KleeCoder extends HTMLElement {
 
         this.editor.vfs = vfs;
 
-        await this.editor.build(fileExtractor);
         await this.service.build(fileExtractor, vfs);
+        await this.editor.build(fileExtractor);
     }
 
     async compile() {
