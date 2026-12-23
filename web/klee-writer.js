@@ -4,6 +4,7 @@ import { attachEdgeToggle } from "./assets/edge-toggle.js";
 import { renderMermaid } from "./assets/mermaid.js";
 import { highlightMarkdown } from "./assets/markdown-highlighter.js";
 import { loadRenderer } from "./assets/renderer-wasm.js";
+import { resetMainFileCounter } from "./klee-service.js";
 
 const PfPage = customElements.get("klee-page");
 
@@ -76,6 +77,7 @@ class PfWriter extends PfPage {
 
     async load() {
         const loadId = ++this.loadId;
+        resetMainFileCounter();
         this.saveFile = null;
 
         const renderer = await loadRenderer();
@@ -197,6 +199,7 @@ class PfWriter extends PfPage {
                 rendered.innerHTML =
                     renderer.renderMarkdown(this.markdown);
 
+                resetMainFileCounter();
                 await this.buildEmbeddedElements(this.fileExtractor);
 
                 editor.hidden = true;
@@ -246,7 +249,7 @@ class PfWriter extends PfPage {
 
     async setContent(markdown, saveFile) {
         ++this.loadId;
-
+        resetMainFileCounter();
         this.markdown = markdown;
         this.saveFile = saveFile;
         this.editing = false;
