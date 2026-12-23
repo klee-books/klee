@@ -209,8 +209,16 @@ class KleeService extends HTMLElement {
                 location += ` of <C>"${error.sourceFile}"<0>.`;
             }
 
+            // Escape HTML-sensitive characters in the message before Markdown rendering.
+            const message = String(error.message)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;");
+
+            const punctuation = location ? "" : ".";
+
             const displayHtml = this.renderer.renderMarkdown(
-                `[${index}] <R>Error:<0> ${error.message}${location}.`
+                `[${index}] <R>Error:<0> ${message}${punctuation}${location}`
             );
 
             const explanationHtml = this.renderer.renderMarkdown(
@@ -224,15 +232,6 @@ class KleeService extends HTMLElement {
                 displayHtml
             };
         });
-    }
-
-    escapeHtml(value) {
-        return String(value)
-            .replaceAll("&", "&amp;")
-            .replaceAll("<", "&lt;")
-            .replaceAll(">", "&gt;")
-            .replaceAll('"', "&quot;")
-            .replaceAll("'", "&#39;");
     }
 
     async getErrorReport() {
