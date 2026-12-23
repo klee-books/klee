@@ -297,7 +297,6 @@ class KleeTui extends HTMLElement {
         }
 
         this.built = this.service.build(fileExtractor, vfs);
-        this.built = this.service.build(fileExtractor, vfs);
         await this.built;
 
         const result = await this.service.compile();
