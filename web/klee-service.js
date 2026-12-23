@@ -210,7 +210,7 @@ class KleeService extends HTMLElement {
             }
 
             const displayHtml = this.renderer.renderMarkdown(
-                `[${index}] <R>Error:<0> ${error.message}${location}`
+                `[${index}] <R>Error:<0> ${error.message}${location}.`
             );
 
             const explanationHtml = this.renderer.renderMarkdown(
