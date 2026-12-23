@@ -75,16 +75,6 @@ class KleeReader extends HTMLElement {
 
         const files = [];
 
-        if (
-            lines.length === 0 ||
-            !lines[0].trim().startsWith("./")
-        ) {
-            return [{
-                path: "main.pf",
-                data: new TextEncoder().encode(normalizeSource(source))}
-            ]
-        }
-
         this.base = lines[0].trim();
 
         const rootFiles =
