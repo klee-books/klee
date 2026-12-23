@@ -108,18 +108,41 @@ class KleeReader extends HTMLElement {
         return this.initialization;
     }
 
-    async build(fileExtractor, vfs) {
+    async build(fileExtractor, vfs, filepath) {
         await this.initialization;
 
         if (fileExtractor) {
             this.fileExtractor = fileExtractor;
         }
 
-        const files = await this.loadFiles(this.source);
+        const lines = this.source.replace(/\r\n/g, "\n").split("\n");
+
+        let files;
+
+        if (lines[0].trim().startsWith("./")) {
+            files = await this.loadFiles(this.source);
+        } else {
+            if (!filepath) {
+                throw new Error("No main-file path was supplied to the reader");
+            }
+
+            if (!vfs) {
+                throw new Error("No VFS was supplied to the reader");
+            }
+
+            this.vfs = vfs;
+
+            files = [{
+                path: filepath,
+                data: vfs.readFile(filepath)
+            }];
+        }
+
         this.files = files;
 
         if (!files.length) {
             this.currentFile = null;
+            this.makeTabs();
             await this.display("");
             return "";
         }

@@ -47,7 +47,7 @@ class KleeEditor extends HTMLElement {
         const reader = document.createElement("klee-reader");
         reader.text.editable = true;
         if (this.hasAttribute("language")) {
-            this.reader.setAttribute("language", this.getAttribute("language"));
+            reader.setAttribute("language", this.getAttribute("language"));
         }
 
         const files = document.createElement("klee-files");
@@ -262,7 +262,7 @@ class KleeEditor extends HTMLElement {
         return this.initialization;
     }
 
-    async build(fileExtractor, vfs) {
+    async build(fileExtractor, vfs, filepath) {
         if (!this.initialization) {
             await this.initialize(this.textContent);
         } else {
@@ -279,7 +279,11 @@ class KleeEditor extends HTMLElement {
 
         this.fileManager.vfs = this.vfs;
 
-        return await this.reader.build(fileExtractor);
+        return await this.reader.build(
+            fileExtractor,
+            this.vfs,
+            filepath
+        );
     }
 
     async display(source) {
