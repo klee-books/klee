@@ -300,12 +300,7 @@ class KleeService extends HTMLElement {
     }
 
     async handleResult(response) {
-        if (response?.ok === false) {
-            throw new Error(response.error);
-        }
-
         await this.updateErrorReport(response.errorReport);
-
         return response.result;
     }
 
