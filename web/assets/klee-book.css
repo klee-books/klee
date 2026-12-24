@@ -18,6 +18,9 @@
     --font-body: "Yrsa", serif;
     --font-ui: "Google Sans Code", monospace;
 
+    --text-font-size: 1.3rem;
+    --text-line-height: 1.6rem;
+
     --page-width: 1200px;
     --content-width: 760px;
     --sidebar-width: 280px;
@@ -72,8 +75,8 @@ klee-book, klee-author {
 
     color: var(--text);
     font-family: var(--font-body);
-    font-size: 1.3rem;
-    line-height: 1.6rem;
+    font-size: var(--text-font-size);
+    line-height: var(--text-line-height);
 }
 
 
@@ -272,8 +275,8 @@ klee-page, klee-writer {
 
     color: var(--text);
     font-family: var(--font-body);
-    font-size: 1.2rem;
-    line-height: 1.5rem;
+    font-size: var(--text-font-size);
+    line-height: var(--text-line-height);
 }
 
 
