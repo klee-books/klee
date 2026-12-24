@@ -193,49 +193,28 @@ class PfWriter extends PfPage {
                         return;
                     }
                 }
-
                 this.markdown = markdown;
-
-                rendered.innerHTML =
-                    renderer.renderMarkdown(this.markdown);
-
+                rendered.innerHTML = renderer.renderMarkdown(this.markdown);
                 resetMainFileCounter();
+                await renderMermaid(rendered);
                 await this.buildEmbeddedElements(this.fileExtractor);
-
                 editor.hidden = true;
                 rendered.hidden = false;
-
                 this.editing = false;
-
-                await new Promise(resolve =>
-                    requestAnimationFrame(() =>
-                        requestAnimationFrame(resolve)
-                    )
-                );
-
-                await renderMermaid(rendered);
             } else {
                 editor.value = this.markdown;
-
                 rendered.hidden = true;
                 editor.hidden = false;
-
                 this.editing = true;
-
                 editor.focus();
             }
-
             edgeToggle.setMode(this.editing);
         });
-
+        
         this.rendered = rendered;
-
         this.replaceChildren();
-
         this.append(title, rendered, editor, toggle);
-
         await renderMermaid(rendered);
-
         edgeToggle.setMode(false);
     }
 
