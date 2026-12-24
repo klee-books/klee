@@ -130,7 +130,7 @@
 
     /* Highlighting for raw markdown */
 
-    --md-body: #333333;
+    --md-body: var(--text);
     --md-heading: #aa3731;
     --md-bold: #448c27;
     --md-italic: #448c27;
@@ -381,7 +381,7 @@
 
     /* Highlighting for raw markdown */
 
-    --md-body: #333333;
+    --md-body: var(--text);
     --md-heading: var(--highlight-markup-heading);
     --md-bold: var(--highlight-markup-bold);
     --md-italic: var(--highlight-markup-italic);
