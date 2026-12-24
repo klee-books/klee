@@ -196,6 +196,15 @@ class PfWriter extends PfPage {
                 this.markdown = markdown;
                 rendered.innerHTML = renderer.renderMarkdown(this.markdown);
                 resetMainFileCounter();
+
+                editor.hidden = true;
+                rendered.hidden = false;
+                this.editing = false;
+
+                await new Promise(resolve =>
+                    requestAnimationFrame(resolve)
+                );
+
                 await renderMermaid(rendered);
                 await this.buildEmbeddedElements(this.fileExtractor);
                 editor.hidden = true;
@@ -210,7 +219,7 @@ class PfWriter extends PfPage {
             }
             edgeToggle.setMode(this.editing);
         });
-        
+
         this.rendered = rendered;
         this.replaceChildren();
         this.append(title, rendered, editor, toggle);
