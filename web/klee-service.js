@@ -145,8 +145,6 @@ class KleeService extends HTMLElement {
             throw new Error(this.service.initializationError);
         }
 
-        await this.updateErrorReport(this.service.errorReport);
-
         this.source = source;
         return this.service;
     }
