@@ -606,6 +606,84 @@
 .storage-modifier-package-java { color: var(--highlight-storage-modifier-package-java); }
 .variable-language-wildcard-java { color: var(--highlight-variable-language-wildcard-java); }
 
+/* OCaml grammar scopes */
+
+.keyword-other,
+.keyword-other-extension,
+.keyword-other-attribute {
+    color: var(--highlight-keyword);
+}
+
+.keyword-operator-attribute,
+.keyword-operator-extension {
+    color: var(--highlight-keyword-operator);
+}
+
+.constant-language-unit,
+.constant-language-boolean,
+.constant-language-array,
+.constant-language-list,
+.constant-language-capital-identifier,
+.constant-language-polymorphic-variant {
+    color: var(--highlight-constant-language);
+}
+
+.entity-name-function-binding {
+    color: var(--highlight-entity-name-function);
+}
+
+.variable-parameter-optional,
+.variable-parameter-labeled {
+    color: var(--highlight-variable);
+}
+
+.constant-numeric-decimal-integer,
+.constant-numeric-decimal-float,
+.constant-numeric-hexadecimal-integer,
+.constant-numeric-hexadecimal-float,
+.constant-numeric-octal-integer,
+.constant-numeric-binary-integer {
+    color: var(--highlight-constant-numeric);
+}
+
+.string-quoted-double,
+.string-quoted-single,
+.string-quoted-braced {
+    color: var(--highlight-string);
+}
+
+.constant-character-printf {
+    color: var(--highlight-constant-character);
+}
+
+.invalid-illegal-unknown-escape {
+    color: var(--highlight-invalid-illegal);
+}
+
+.comment-doc {
+    color: var(--highlight-comment-documentation);
+}
+
+.comment-block,
+.comment-cinaps,
+.comment-line-directive {
+    color: var(--highlight-comment);
+}
+
+.punctuation-other-period,
+.punctuation-separator-period,
+.punctuation-separator-terminator,
+.punctuation-separator-semicolon,
+.punctuation-separator-comma,
+.punctuation-colon,
+.punctuation-comma {
+    color: var(--highlight-punctuation);
+}
+
+.storage-type-weak {
+    color: var(--highlight-storage-type);
+}
+
 /* Bracket highlighting */
 
 .bracket-0 {
