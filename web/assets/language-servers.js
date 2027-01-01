@@ -4,6 +4,7 @@ const LANGUAGE_SERVER = new Map([
     ["php", new URL("https://klee-books.github.io/php-server/")],
     ["pf", new URL("https://pf-lang.github.io/pipefish/klee/")],
     ["py", new URL("https://klee-books.github.io/python-server/")],
+    ["rb", new URL("https://klee-books.github.io/ruby-server/")],
     ["scm", new URL("https://klee-books.github.io/scheme-server/")],
 ]);
 
