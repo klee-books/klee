@@ -1,6 +1,7 @@
 const LANGUAGE_SERVER = new Map([
     ["lua", new URL("https://klee-books.github.io/lua-server/")],
     ["ml", new URL("https://klee-books.github.io/ocaml-server/")],
+    ["php", new URL("https://klee-books.github.io/php-server/")],
     ["pf", new URL("https://pf-lang.github.io/pipefish/klee/")],
     ["py", new URL("https://klee-books.github.io/python-server/")],
     ["scm", new URL("https://klee-books.github.io/scheme-server/")],
