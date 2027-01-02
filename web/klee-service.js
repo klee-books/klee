@@ -21,6 +21,7 @@ class KleeService extends HTMLElement {
         this.service = null;
         this.filepath = "";
         this.multilineInput = false;
+        this.sourceSnapshot = null;
 
         this.fileExtractor = async (path, filename) => {
             const url = new URL(
@@ -145,8 +146,81 @@ class KleeService extends HTMLElement {
             throw new Error(this.service.initializationError);
         }
 
+        this.sourceSnapshot = this.getSourceSnapshot();
+
         this.source = source;
         return this.service;
+    }
+
+    getSourceSnapshot() {
+        const snapshot = new Map();
+
+        for (const path of this.vfs.getFilenames(".", true)) {
+            if (!path.endsWith(`.${this.language}`)) {
+                continue;
+            }
+
+            const normalized = this.vfs.normalize(path);
+
+            snapshot.set(
+                normalized,
+                new Uint8Array(this.vfs.readFile(normalized))
+            );
+        }
+
+        return snapshot;
+    }
+
+    hasSourceChanges(current) {
+        if (!this.sourceSnapshot) {
+            return true;
+        }
+
+        const previous = this.sourceSnapshot;
+
+        if (current.size !== previous.size) {
+            return true;
+        }
+
+        for (const [path, data] of current) {
+            const original = previous.get(path);
+
+            if (!original || original.length !== data.length) {
+                return true;
+            }
+
+            for (let i = 0; i < data.length; i++) {
+                if (data[i] !== original[i]) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    async reinitializeIfStale() {
+        const current = this.getSourceSnapshot();
+
+        if (!this.hasSourceChanges(current)) {
+            return false;
+        }
+
+        this.service = await initializeLanguageService(
+            this.language,
+            this.filepath,
+            this.vfs
+        );
+
+        if (this.service.initializationError) {
+            throw new Error(this.service.initializationError);
+        }
+
+        this.sourceSnapshot = this.getSourceSnapshot();
+
+        await this.compileMain();
+
+        return true;
     }
 
     async updateErrorReport(errorReport) {
@@ -308,6 +382,8 @@ class KleeService extends HTMLElement {
         if (!this.service) {
             throw new Error("Service has not been initialized");
         }
+
+        await this.reinitializeIfStale();
 
         this.multilineInput = line.includes("\n");
 
