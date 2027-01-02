@@ -16,4 +16,4 @@ require (
 	src.elv.sh v0.20.1 // indirect
 )
 
-require github.com/pf-lang/pipefish v0.0.0-20261219184455-9348b4c55953
+require github.com/pf-lang/pipefish v0.0.0-20270102164349-5008f436a9e9
