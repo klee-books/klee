@@ -230,7 +230,7 @@ class PfWriter extends PfPage {
 
     async buildEmbeddedElements(fileExtractor) {
         for (const element of this.rendered.children) {
-            if (element.localName.startsWith("klee-")) {
+            if (element.localName.startsWith("klee-") && (element.localName != "klee-example")) {
                 await element.build(fileExtractor, this.vfs);
             }
         }

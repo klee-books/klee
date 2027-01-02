@@ -70,7 +70,7 @@ class PfPage extends HTMLElement {
 
     async buildEmbeddedElements(fileExtractor) {
         for (const element of this.children) {
-            if (element.localName.startsWith("klee-")) {
+            if (element.localName.startsWith("klee-") && (element.localName != "klee-example")) {
                 await element.build(fileExtractor, this.vfs);
             }
         }
