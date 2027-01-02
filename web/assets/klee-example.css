@@ -1,0 +1,8 @@
+.klee-example-rendered {
+    width: 100%;
+}
+
+.klee-example-markdown {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

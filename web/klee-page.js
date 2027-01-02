@@ -1,4 +1,5 @@
 import "./klee-ide.js";
+import "./klee-example.js";
 import { renderMermaid } from "./assets/mermaid.js";
 import { VFS } from "./assets/vfs.js";
 import { loadRenderer } from "./assets/renderer-wasm.js";
