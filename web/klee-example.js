@@ -63,12 +63,16 @@ class KleeExample extends HTMLElement {
     constructor() {
         super();
 
-        this.markdown = "";
+        this.markdown = null;
         this.showingMarkdown = false;
         this.detachToggle = null;
     }
 
     async connectedCallback() {
+        if (this.markdown === null) {
+            this.markdown = this.textContent;
+        }
+
         await this.renderExample();
     }
 
@@ -80,7 +84,6 @@ class KleeExample extends HTMLElement {
             this.detachToggle = null;
         }
 
-        this.markdown = this.textContent;
         this.showingMarkdown = false;
 
         const renderer = await loadRenderer();
