@@ -1,5 +1,6 @@
 import "./klee-page.js";
 import "./klee-text.js";
+import "./klee-example.js";
 import { attachEdgeToggle } from "./assets/edge-toggle.js";
 import { renderMermaid } from "./assets/mermaid.js";
 import { highlightMarkdown } from "./assets/markdown-highlighter.js";
