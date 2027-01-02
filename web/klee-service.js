@@ -203,7 +203,7 @@ class KleeService extends HTMLElement {
         const current = this.getSourceSnapshot();
 
         if (!this.hasSourceChanges(current)) {
-            return false;
+            return "";
         }
 
         this.service = await initializeLanguageService(
@@ -218,9 +218,7 @@ class KleeService extends HTMLElement {
 
         this.sourceSnapshot = this.getSourceSnapshot();
 
-        await this.compileMain();
-
-        return true;
+        return await this.compileMain();
     }
 
     async updateErrorReport(errorReport) {
@@ -383,13 +381,17 @@ class KleeService extends HTMLElement {
             throw new Error("Service has not been initialized");
         }
 
-        await this.reinitializeIfStale();
+        const initializationOutput = await this.reinitializeIfStale();
 
         this.multilineInput = line.includes("\n");
 
         const response = await this.service.do(line);
+        const result = await this.handleResult(response);
 
-        return this.handleResult(response);
+        return [
+            initializationOutput,
+            result
+        ].filter(Boolean).join("\n");
     }
 
     async highlight(source) {
